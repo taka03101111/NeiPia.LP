@@ -63,7 +63,7 @@ img { display: block; max-width: 100%; }
 .course-thumb[data-tone="mint"] { background: #dff2eb; }
 .course-thumb[data-tone="lavender"] { background: #ece5f8; }
 .course-thumb[data-tone="rose"] { background: #f6e4e9; }
-.course-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.course-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .thumb-placeholder { display: flex; flex-direction: column; align-items: center; gap: 9px; color: #345b91; text-align: center; }
 .thumb-placeholder[data-tone="apricot"] { color: #8b5b32; }
 .thumb-placeholder[data-tone="mint"] { color: #34715c; }
@@ -242,4 +242,44 @@ img { display: block; max-width: 100%; }
   .footer-contact-panel { grid-template-columns: 1fr; gap: 32px; padding: 30px 18px; }
   .footer-contact-column h2 { margin-bottom: 14px; }
   .footer-contact-column p { font-size: 14px; }
+}
+
+/* 講座画像は文字を切らず、13:9の共通枠内に表示。 */
+button.course-thumb { width:100%; flex-shrink:0; padding:0; border:0; border-radius:0; background:#fbfaf6; cursor:pointer; }
+button.course-thumb:hover { filter:brightness(.96); }
+button.course-thumb:focus-visible { outline-offset:-5px; }
+.course-dialog { width:min(880px,calc(100% - 32px)); max-height:90vh; max-height:90dvh; padding:0; border:0; border-radius:18px; background:#fff; color:var(--ink); box-shadow:0 30px 100px #0005; overscroll-behavior:contain; }
+.course-dialog::backdrop { background:rgba(10,24,40,.7); }
+.dialog-toolbar { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px 24px; background:#fff; border-bottom:1px solid var(--line); }
+.dialog-toolbar h2 { margin:0; font-size:clamp(17px,2.5vw,24px); line-height:1.5; }
+.dialog-close { flex-shrink:0; min-height:44px; padding:8px 14px; background:var(--pale-blue); border:0; border-radius:8px; color:var(--blue); font:inherit; font-size:13px; cursor:pointer; }
+.dialog-content { padding:24px 32px 32px; font-size:14px; line-height:1.9; }
+.dialog-content h3 { margin:26px 0 12px; font-size:19px; }
+.detail-subtitle { margin-top:0; color:var(--blue); font-weight:700; }
+.detail-image { width:100%; max-height:360px; object-fit:contain; background:var(--warm); border-radius:12px; }
+.detail-facts { margin:22px 0; }
+.detail-facts>div { display:grid; grid-template-columns:150px 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); }
+.detail-facts dt { font-weight:700; }
+.detail-facts dd { margin:0; }
+.detail-outcome { padding:16px 20px; background:var(--pale-blue); border-radius:12px; }
+.detail-outcome h3 { margin:0 0 6px; }
+.detail-outcome p { margin:0; }
+.lesson-list { padding:0; list-style:none; }
+.lesson-list>li { padding:18px 0; border-bottom:1px solid var(--line); }
+.lesson-number { color:var(--blue); font-size:12px; font-weight:800; }
+.lesson-list h4 { margin:4px 0 8px; font-size:16px; }
+.lesson-list p { margin:6px 0; }
+.lesson-facilitator { color:var(--body); font-size:12px; }
+.lesson-steps { padding-left:22px; }
+.lesson-steps li { margin:10px 0; }
+.detail-procedure { margin-top:28px; padding:20px; border-radius:12px; background:var(--warm); }
+.detail-procedure h3 { margin-top:0; }
+.detail-link-note { font-size:12px; color:var(--body); }
+@media(max-width:680px) {
+ .course-dialog { width:calc(100% - 20px); max-height:94vh; max-height:94dvh; border-radius:12px; }
+ .dialog-toolbar { padding:12px 14px; gap:10px; }
+ .dialog-close { padding-inline:10px; }
+ .dialog-content { padding:16px 18px 24px; font-size:13px; }
+ .detail-facts>div { grid-template-columns:1fr; gap:3px; }
+ .detail-procedure { padding:15px; }
 }

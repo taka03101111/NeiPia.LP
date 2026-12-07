@@ -1,54 +1,150 @@
-/*
- * サンプル講座データです。公開前に正式な情報へ差し替えてください。
- * bookingUrl は空欄なら問い合わせ導線へ切り替わります。
- */
+/* 提供された講座企画。予約URL・aim@利用有無は確認後に更新してください。 */
 window.NEIPIA_COURSES = [
   {
-    id: "sample-01",
-    title: "自分だけの「問い」を見つけよう",
-    description: "身近な疑問から気になるテーマを見つけ、調べたいことや次の一歩を整理する講座のサンプルです。",
-    thumbnail: "",
-    thumbnailAlt: "",
-    tone: "blue",
-    sessions: 2,
-    minutesPerSession: 30,
-    audience: "",
-    usesAimAt: null,
-    bookingUrl: "",
-    available: true,
-    isSample: true,
-    publishReady: false
+    "minutesPerSession": null,
+    "usesAimAt": null,
+    "bookingUrl": "",
+    "available": true,
+    "isSample": false,
+    "publishReady": false,
+    "id": "novel-writing",
+    "title": "小説を書いてみよう",
+    "description": "読解や言葉選び、文章の組み立てを学び、自分の物語を書いてみよう。書き出しからサポートを受けながら、パソコンで物語文や説明文を書くことを目指す4回の講座です。",
+    "thumbnail": "assets/courses/novel-writing.jpeg",
+    "thumbnailAlt": "小説を書いてみよう！ パソコンで文章を書く子どものサムネイル",
+    "sessions": 4,
+    "audience": "小学校高学年・中学生",
+    "overview": [
+      "読んで、言葉を増やして、構成を考えて、書く。4回のステップで自分の文章づくりに取り組みます。",
+      "パソコンを使って物語文または説明文を書くことを目指します。文章量の目安は小学生約800文字、中学生約4,000文字です。"
+    ],
+    "outcome": "パソコンで書いた自分の物語文または説明文。",
+    "lessons": [
+      {
+        "title": "『成瀬は天下を取りに行く』から読解してみよう",
+        "description": "作品を読み解くことから、文章づくりへの一歩を踏み出します。",
+        "facilitator": "荒島 瑛介"
+      },
+      {
+        "title": "語彙力を増やそう",
+        "description": "言葉の選択肢を広げ、自分が伝えたいことに合う表現を考えます。",
+        "facilitator": "萩原 大河"
+      },
+      {
+        "title": "文章の構成を考えてみよう",
+        "description": "書きたい内容を、どのような順番で組み立てるか考えます。",
+        "facilitator": "久良木 優歩"
+      },
+      {
+        "title": "小説を一緒に書いてみよう",
+        "description": "書き出しからサポートを受けながら、自分の文章を書き進めます。",
+        "facilitator": "東 紘世"
+      }
+    ]
   },
   {
-    id: "sample-02",
-    title: "伝わるプレゼンを考えよう",
-    description: "伝えたいことを整理し、話の組み立て方や表現を考える講座のサンプルです。",
-    thumbnail: "",
-    thumbnailAlt: "",
-    tone: "apricot",
-    sessions: 3,
-    minutesPerSession: 30,
-    audience: "",
-    usesAimAt: null,
-    bookingUrl: "",
-    available: true,
-    isSample: true,
-    publishReady: false
+    "minutesPerSession": null,
+    "usesAimAt": null,
+    "bookingUrl": "",
+    "available": true,
+    "isSample": false,
+    "publishReady": false,
+    "id": "robot-mission",
+    "title": "ロボットにミッションをクリアさせよう！",
+    "description": "ロボットへの命令を組み合わせて、迷路や障害物のミッションを攻略。順番・繰り返し・条件分岐を学び、自分だけの攻略プログラムをつくる4回の講座です。",
+    "thumbnail": "assets/courses/robot-mission.png",
+    "thumbnailAlt": "ロボットにミッションをクリアさせよう！ ロボットとパソコンで学ぶ子どものサムネイル",
+    "sessions": 4,
+    "audience": "小学4〜6年生・中学生",
+    "overview": [
+      "ロボットの動きを一つずつの命令に分解し、条件や障害物を考えながら効率よくゴールへ導きます。",
+      "命令の順番や細かさによって結果が変わることを体験し、プログラミングの基本的な考え方を学びます。最後は自分のミッションを作り、動きの仕組みや工夫した点を説明することを目指します。"
+    ],
+    "outcome": "自分で設定したミッションと、その攻略プログラム。",
+    "lessons": [
+      {
+        "title": "ロボットはどうすればゴールできる？",
+        "description": "一つずつ命令を出して迷路を進ませ、命令の順番や細かさによる結果の違いを考えます。"
+      },
+      {
+        "title": "ロボットの動きをプログラムしよう",
+        "description": "順次処理、繰り返し、条件分岐を学び、命令を組み合わせて動きを作ります。"
+      },
+      {
+        "title": "障害物をよけて攻略せよ！",
+        "description": "障害物や制限回数などの条件を追加。最短ルートや命令の効率を考え、別の攻略方法と比較します。"
+      },
+      {
+        "title": "自分だけのロボットミッションを完成させよう",
+        "description": "ミッションとルールを自分で設定し、プログラムを実行・発表。工夫した点や動きの仕組みを説明します。"
+      }
+    ]
   },
   {
-    id: "sample-03",
-    title: "AIでアイデアを広げよう",
-    description: "AIとの対話をきっかけに、アイデアを広げたり次に試すことを考えたりする講座のサンプルです。",
-    thumbnail: "",
-    thumbnailAlt: "",
-    tone: "mint",
-    sessions: 1,
-    minutesPerSession: 30,
-    audience: "",
-    usesAimAt: null,
-    bookingUrl: "",
-    available: true,
-    isSample: true,
-    publishReady: false
+    "minutesPerSession": null,
+    "usesAimAt": null,
+    "bookingUrl": "",
+    "available": true,
+    "isSample": false,
+    "publishReady": false,
+    "id": "english-survival",
+    "title": "英語サバイバル！海外旅で生き残れ！",
+    "description": "海外旅行で起こりそうなトラブルを、英語で解決してみよう。質問・聞き返し・言い換えを工夫しながら、相手に伝える力と自分だけの英語サバイバル術を探す2回の講座です。",
+    "thumbnail": "assets/courses/english-survival.png",
+    "thumbnailAlt": "英語サバイバル！海外旅で生き残れ！ 空港で英語を使う場面のサムネイル",
+    "sessions": 2,
+    "audience": "中学生・高校生",
+    "overview": [
+      "海外旅行で起こり得るトラブルを、英語で解決する体験に挑戦します。",
+      "完璧な英語でなくても、質問・聞き返し・言い換えなどの工夫で意思疎通できることを体験し、自分なりの伝え方を見つけます。"
+    ],
+    "outcome": "自分だけの英語サバイバル術。",
+    "lessons": [
+      {
+        "title": "英語だけで海外旅行に挑戦！",
+        "description": "旅行の場面を想定し、英語を使ったコミュニケーションを体験します。"
+      },
+      {
+        "title": "英語でトラブルを解決せよ！",
+        "description": "質問・聞き返し・言い換えなどを工夫し、自分だけの攻略術を作ります。"
+      }
+    ]
+  },
+  {
+    "minutesPerSession": null,
+    "usesAimAt": null,
+    "bookingUrl": "",
+    "available": true,
+    "isSample": false,
+    "publishReady": false,
+    "id": "why-study",
+    "title": "なんで勉強するんだろう？",
+    "subtitle": "親子で一緒に「好き」から未来を探究するワークショップ",
+    "description": "自分の「好き」や大切にしていることを手がかりに、学ぶ意味と将来の可能性を考えます。親子で対話しながら、もっと知りたいことや挑戦したい一歩を見つける講座です。",
+    "thumbnail": "assets/courses/why-study-landscape.png",
+    "thumbnailAlt": "なんで勉強するんだろう？ 自分の好きから未来を探究する親子参加OKのワークショップ",
+    "sessions": 1,
+    "audience": "小学4〜6年生・中学生／保護者参加可",
+    "overview": [
+      "勉強の内容や方法を学ぶ前に、「なぜ勉強するのか」「自分は何が好きなのか」「将来どんなことをしてみたいのか」をじっくり考えます。",
+      "対話や自己分析を通して興味や価値観を深掘りし、多様な学問・職業・進路・生き方に触れることで、自分なりの学ぶ意味を探ります。",
+      "勉強をさせることや将来の夢を決めることではなく、自分の人生について主体的に考え、選択する力を育むことを目指します。"
+    ],
+    "outcome": "もっと知りたいこと、調べたいこと、挑戦したいことの中から、自分で選んだ「これからの一歩」。",
+    "participationNote": "親子で参加する場合は、それぞれ考える時間と共有する時間を設けます。子ども自身が共有する内容を選び、お互いの価値観を尊重して対話します。その他の対象者はお問い合わせください。",
+    "lessons": [
+      {
+        "title": "自分の好きから、未来を考えてみよう！",
+        "description": "5つのステップで、自分と学びのつながりを探します。",
+        "facilitator": "津波古 衣央",
+        "steps": [
+          "自分を知る：好きなこと、楽しい瞬間、得意なこと、大切なことを書き出す。",
+          "好きの深掘り：なぜ好きなのか、どんな部分に魅力を感じるのかを対話する。",
+          "将来の可能性を広げる：興味に関連する学問・職業・進路・生き方を調べる。",
+          "学ぶ意味を考える：自分の興味や将来と、学校の学びとのつながりを考える。",
+          "これからの一歩を決める：もっと知りたいことや挑戦したいことを自分で選ぶ。"
+        ]
+      }
+    ]
   }
 ];

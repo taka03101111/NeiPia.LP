@@ -42,7 +42,11 @@
     card.dataset.courseId = typeof course.id === "string" ? course.id : "";
 
     const tone = toneNames.has(course.tone) ? course.tone : "blue";
-    const thumb = element("div", "course-thumb");
+    const thumb = element("button", "course-thumb");
+    thumb.type = "button";
+    thumb.setAttribute("aria-label", `${course.title}の詳しい内容を見る`);
+    thumb.setAttribute("aria-haspopup", "dialog");
+    thumb.addEventListener("click", () => openCourseDetails(course, thumb));
     thumb.dataset.tone = tone;
     const imagePath = safeCourseImagePath(course.thumbnail);
     if (imagePath) {
@@ -102,6 +106,19 @@
     }
     if (meta.childElementCount) body.append(meta);
 
+    const action = element("button", "button course-button", "詳しい内容を見る →");
+    action.type = "button";
+    action.dataset.courseId = course.id;
+    action.setAttribute("aria-haspopup", "dialog");
+    action.setAttribute("aria-label", course.title + "の詳しい内容を見る");
+    action.addEventListener("click", () => openCourseDetails(course, action));
+    body.append(action);
+    card.append(body);
+    return card;
+  }
+
+
+  function createBookingAction(course) {
     const reservationUrl = safeHttpsUrl(course.bookingUrl);
     const inquiryUrl = safeHttpsUrl(SITE_CONFIG.inquiryUrl);
     const action = document.createElement("a");
@@ -119,9 +136,94 @@
       action.href = inquiryUrl || "mailto:info@neipiaed.com";
       action.textContent = "講座について問い合わせる";
     }
-    body.append(action);
-    card.append(body);
-    return card;
+
+    if (reservationUrl && course.available !== false) action.textContent = "この講座の申込み手続きへ";
+    return action;
+  }
+
+  const courseDialog = document.getElementById("course-dialog");
+  const dialogContent = document.getElementById("course-dialog-content");
+  let returnFocus = null;
+  let previousOverflow = "";
+
+  function openCourseDetails(course, trigger) {
+    if (!courseDialog || !dialogContent) return;
+    returnFocus = trigger;
+    dialogContent.replaceChildren();
+    document.getElementById("course-dialog-title").textContent = course.title;
+    if (course.subtitle) dialogContent.append(element("p", "detail-subtitle", course.subtitle));
+    const path = safeCourseImagePath(course.thumbnail);
+    if (path) {
+      const image = document.createElement("img");
+      image.className = "detail-image";
+      image.src = path;
+      image.alt = course.thumbnailAlt || course.title;
+      dialogContent.append(image);
+    }
+    const facts = element("dl", "detail-facts");
+    const entries = [["対象", course.audience], ["受講回数", course.sessions + "回"],
+      ["受講時間", course.minutesPerSession ? "1回" + course.minutesPerSession + "分" : "原則30分／回（講座により異なります）"]];
+    const prices = Array.from(document.querySelectorAll(".price-amount"));
+    const price = prices[course.sessions - 1]?.textContent;
+    if (price) entries.push(["基本料金（非会員）", price]);
+    if (course.usesAimAt === true) entries.push(["aim@", "利用あり（非会員は利用料が別途必要）"]);
+    else if (course.usesAimAt === false) entries.push(["aim@", "利用なし"]);
+    else if (course.aimAtNote) entries.push(["aim@", course.aimAtNote]);
+    entries.forEach(([label, value]) => {
+      if (!value) return;
+      const row = element("div");
+      row.append(element("dt", "", label), element("dd", "", value));
+      facts.append(row);
+    });
+    dialogContent.append(facts, element("h3", "", "この講座で取り組むこと"));
+    (course.overview || [course.description]).forEach(text => dialogContent.append(element("p", "", text)));
+    if (course.outcome) {
+      const outcome = element("div", "detail-outcome");
+      outcome.append(element("h3", "", "目指すゴール"), element("p", "", course.outcome));
+      dialogContent.append(outcome);
+    }
+    if (Array.isArray(course.lessons) && course.lessons.length) {
+      dialogContent.append(element("h3", "", "各回の流れ"));
+      const list = element("ol", "lesson-list");
+      course.lessons.forEach((lesson, index) => {
+        const item = element("li");
+        item.append(element("span", "lesson-number", "第" + (index + 1) + "回"), element("h4", "", lesson.title), element("p", "", lesson.description));
+        if (lesson.facilitator) item.append(element("p", "lesson-facilitator", "担当予定：" + lesson.facilitator));
+        if (Array.isArray(lesson.steps)) {
+          const steps = element("ol", "lesson-steps");
+          lesson.steps.forEach(step => steps.append(element("li", "", step)));
+          item.append(steps);
+        }
+        list.append(item);
+      });
+      dialogContent.append(list);
+    }
+    if (course.participationNote) dialogContent.append(element("p", "detail-outcome", course.participationNote));
+    const procedure = element("div", "detail-procedure");
+    procedure.append(element("h3", "", "お申込み・お問い合わせ"));
+    procedure.append(element("p", "", "会員は相談室の利用枠を充当できます。aim@の利用や追加料金など、詳しい条件は料金欄とお申込み時の案内をご確認ください。"));
+    const booking = createBookingAction(course);
+    procedure.append(booking);
+    procedure.append(element("p", "detail-link-note", safeHttpsUrl(course.bookingUrl) && course.available !== false
+      ? "外部の申込みページを別タブで開きます。"
+      : "公式LINEを別タブで開きます。「" + course.title + "」についてのお問い合わせとお伝えください。"));
+    dialogContent.append(procedure);
+    previousOverflow = document.body.style.overflow;
+    courseDialog.showModal();
+    document.body.style.overflow = "hidden";
+    courseDialog.scrollTop = 0;
+  }
+
+  if (courseDialog) {
+    document.getElementById("course-dialog-close").addEventListener("click", () => courseDialog.close());
+    courseDialog.addEventListener("close", () => {
+      document.body.style.overflow = previousOverflow;
+      returnFocus?.focus({preventScroll: true});
+    });
+    courseDialog.addEventListener("click", (event) => {
+      const rect = courseDialog.getBoundingClientRect();
+      if (event.target === courseDialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) courseDialog.close();
+    });
   }
 
   function renderCourses() {

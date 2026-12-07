@@ -95,9 +95,9 @@
           <h2 id="courses-title">気になる講座を見つけよう</h2>
           <p>少しでも「おもしろそう」と思ったら、講座をのぞいてみてください。</p>
         </header>
-        <p class="courses-intro" data-preview-only>現在のカードはレイアウト確認用のサンプルです。実際の開講講座・予約枠を示すものではありません。</p>
+        <p class="courses-intro">画像や「詳しい内容を見る」を押すと、講座の内容と各回の流れをご覧いただけます。</p>
         <div id="course-list" class="course-grid" aria-live="polite" aria-label="講座一覧"></div>
-        <p class="course-footnote" data-preview-only>講座名・説明・画像はサンプルです。公開前に正式情報へ差し替えます。予約先が未設定の場合は問い合わせへ進みます。</p>
+        <p class="course-footnote">開講日程・お申込みについては、各講座の詳細からお問い合わせください。</p>
       </div>
     </section>
 
@@ -148,6 +148,11 @@
       </div>
     </section>
   </main>
+
+  <dialog id="course-dialog" class="course-dialog" aria-labelledby="course-dialog-title">
+    <div class="dialog-toolbar"><h2 id="course-dialog-title"></h2><button type="button" id="course-dialog-close" class="dialog-close" autofocus aria-label="講座の詳細を閉じる">閉じる ×</button></div>
+    <div id="course-dialog-content" class="dialog-content"></div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="footer-contact-panel">
